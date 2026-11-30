@@ -22,9 +22,9 @@ public class IconStore
         ".ico",
     ];
 
-    public const long MaxFileSizeBytes = 1024 * 1024;
-    public const int MinImageDimension = 16;
-    public const int MaxImageDimension = 512;
+    public const long MAX_FILE_SIZE_BYTES = 1024 * 1024;
+    public const int MIN_IMAGE_DIMENSION = 16;
+    public const int MAX_IMAGE_DIMENSION = 512;
 
     public string IconsDirectory { get; } =
         Path.Combine(
@@ -60,7 +60,7 @@ public class IconStore
             );
 
         // Reject oversized files before buffering them when the stream length is known
-        if (stream.CanSeek && stream.Length > MaxFileSizeBytes)
+        if (stream.CanSeek && stream.Length > MAX_FILE_SIZE_BYTES)
             return IconImportResult.Failure(TooLargeMessage(stream.Length));
 
         using var data = new MemoryStream();
@@ -70,7 +70,7 @@ public class IconStore
             int read;
             while ((read = await stream.ReadAsync(buffer, cancellationToken)) > 0)
             {
-                if (data.Length + read > MaxFileSizeBytes)
+                if (data.Length + read > MAX_FILE_SIZE_BYTES)
                     return IconImportResult.Failure(TooLargeMessage(data.Length + read));
 
                 data.Write(buffer, 0, read);
@@ -98,13 +98,13 @@ public class IconStore
         using (bitmap)
         {
             var size = bitmap.PixelSize;
-            if (size.Width < MinImageDimension || size.Height < MinImageDimension)
+            if (size.Width < MIN_IMAGE_DIMENSION || size.Height < MIN_IMAGE_DIMENSION)
                 return IconImportResult.Failure(
-                    $"Image is too small ({size.Width}x{size.Height}). Minimum is {MinImageDimension}x{MinImageDimension}"
+                    $"Image is too small ({size.Width}x{size.Height}). Minimum is {MIN_IMAGE_DIMENSION}x{MIN_IMAGE_DIMENSION}"
                 );
-            if (size.Width > MaxImageDimension || size.Height > MaxImageDimension)
+            if (size.Width > MAX_IMAGE_DIMENSION || size.Height > MAX_IMAGE_DIMENSION)
                 return IconImportResult.Failure(
-                    $"Image is too large ({size.Width}x{size.Height}). Maximum is {MaxImageDimension}x{MaxImageDimension}"
+                    $"Image is too large ({size.Width}x{size.Height}). Maximum is {MAX_IMAGE_DIMENSION}x{MAX_IMAGE_DIMENSION}"
                 );
         }
 
@@ -124,7 +124,7 @@ public class IconStore
     }
 
     private static string TooLargeMessage(long bytes) =>
-        $"File is too large ({bytes / 1024} KB). Maximum size is {MaxFileSizeBytes / 1024} KB";
+        $"File is too large ({bytes / 1024} KB). Maximum size is {MAX_FILE_SIZE_BYTES / 1024} KB";
 
     private static string SanitizeFileName(string fileName, string extension)
     {

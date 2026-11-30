@@ -15,8 +15,8 @@ namespace PasswordKeeper.Services.Database;
 /// </summary>
 public class VaultManager
 {
-    private const int KeySizeBytes = 32;
-    private const int Pbkdf2Iterations = 200_000;
+    private const int KEY_SIZE_BYTES = 32;
+    private const int PBKDF2_ITERATIONS = 200_000;
 
     private string? _connectionString;
     public string ConnectionString =>
@@ -77,7 +77,7 @@ public class VaultManager
         if (File.Exists(SaltPath))
             return File.ReadAllBytes(SaltPath);
 
-        var salt = RandomNumberGenerator.GetBytes(KeySizeBytes / 2);
+        var salt = RandomNumberGenerator.GetBytes(KEY_SIZE_BYTES / 2);
         File.WriteAllBytes(SaltPath, salt);
 
         return salt;
@@ -87,8 +87,8 @@ public class VaultManager
         Rfc2898DeriveBytes.Pbkdf2(
             masterPassword,
             salt,
-            Pbkdf2Iterations,
+            PBKDF2_ITERATIONS,
             HashAlgorithmName.SHA256,
-            KeySizeBytes
+            KEY_SIZE_BYTES
         );
 }
