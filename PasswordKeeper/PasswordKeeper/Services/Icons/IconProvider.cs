@@ -7,13 +7,13 @@ namespace PasswordKeeper.Services.Icons;
 
 public static class IconProvider
 {
-    private const string IconsFolder = "avares://PasswordKeeper/Assets/Icons";
-    private const string DefaultIconFileName = "globe.png";
+    private const string ICONS_FOLDER = "avares://PasswordKeeper/Assets/Icons";
+    private const string DEFAULT_ICON_FILE_NAME = "globe.png";
 
     private static readonly IReadOnlyList<string> _icons =
     [
         .. AssetLoader
-            .GetAssets(new Uri(IconsFolder), null)
+            .GetAssets(new Uri(ICONS_FOLDER), null)
             .Select(uri => uri.ToString())
             .OrderBy(icon => IsDefaultIcon(icon) ? 0 : 1)
             .ThenBy(icon => icon, StringComparer.OrdinalIgnoreCase),
@@ -24,5 +24,5 @@ public static class IconProvider
     public static string? DefaultIcon { get; } = _icons.FirstOrDefault(IsDefaultIcon);
 
     private static bool IsDefaultIcon(string icon) =>
-        icon.EndsWith("/" + DefaultIconFileName, StringComparison.OrdinalIgnoreCase);
+        icon.EndsWith("/" + DEFAULT_ICON_FILE_NAME, StringComparison.OrdinalIgnoreCase);
 }
