@@ -18,9 +18,21 @@ public class VaultManager
     private const int KEY_SIZE_BYTES = 32;
     private const int PBKDF2_ITERATIONS = 200_000;
 
+    // HKDF info that domain-separates the value encryption key from the database key
+    private static readonly byte[] ValueKeyInfo = "PasswordKeeper.ValueEncryption"u8.ToArray();
+
     private string? _connectionString;
     public string ConnectionString =>
         _connectionString ?? throw new InvalidOperationException("The vault has not been unlocked");
+
+    private byte[]? _valueKey;
+
+    /// <summary>
+    /// AES-256 key for encrypting individual password values. Only valid after
+    /// <see cref="UnlockAsync"/> succeeds.
+    /// </summary>
+    public ReadOnlyMemory<byte> ValueKey =>
+        _valueKey ?? throw new InvalidOperationException("The vault has not been unlocked");
 
     public string VaultDirectory { get; } =
         Path.Combine(
@@ -36,6 +48,7 @@ public class VaultManager
     public async Task<VaultUnlockResult> UnlockAsync(string masterPassword)
     {
         var exist = !IsFirstRun;
+        byte[]? valueKey = null;
 
         try
         {
@@ -49,23 +62,35 @@ public class VaultManager
             };
             _connectionString = builder.ToString();
 
+            valueKey = HKDF.DeriveKey(
+                HashAlgorithmName.SHA256,
+                key,
+                KEY_SIZE_BYTES,
+                info: ValueKeyInfo
+            );
+
             CryptographicOperations.ZeroMemory(key);
 
             await using var probe = new VaultContext(
                 new DbContextOptionsBuilder<VaultContext>()
                     .UseSqlite(_connectionString)
                     .UseSnakeCaseNamingConvention()
-                    .Options
+                    .Options,
+                this
             );
 
             // Opens the database with the key: a wrong key fails here as "file is not a database"
             await probe.Database.EnsureCreatedAsync();
 
+            _valueKey = valueKey;
             return VaultUnlockResult.Success(exist ? "Vault unlocked" : "Vault created");
         }
         catch (SqliteException)
         {
             _connectionString = null;
+            if (valueKey is not null)
+                CryptographicOperations.ZeroMemory(valueKey);
+
             return VaultUnlockResult.Failure(
                 exist ? "Incorrect master password" : "Could not create the vault database"
             );

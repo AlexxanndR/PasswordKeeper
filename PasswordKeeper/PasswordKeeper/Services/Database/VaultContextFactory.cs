@@ -16,7 +16,8 @@ public class VaultContextFactory(VaultManager vaultManager) : IDbContextFactory<
             new DbContextOptionsBuilder<VaultContext>()
                 .UseSqlite(vaultManager.ConnectionString)
                 .UseSnakeCaseNamingConvention()
-                .Options
+                .Options,
+            vaultManager
         );
 
     public Task<VaultContext> CreateDbContextAsync(CancellationToken cancellationToken = default) =>
