@@ -11,6 +11,7 @@
   d:DesignHeight="450"
   x:Class="PasswordKeeper.Views.MainView"
   x:DataType="vm:MainViewModel"
+  Background="{DynamicResource SystemRegionColor}"
 >
   <Design.DataContext>
     <!-- This only sets the DataContext for the previewer in an IDE,
