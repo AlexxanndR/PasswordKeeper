@@ -9,7 +9,7 @@ namespace PasswordKeeper.Android;
 [Activity(
     Label = "PasswordKeeper.Android",
     Theme = "@style/MyTheme.NoActionBar",
-    Icon = "@drawable/icon",
+    Icon = "@mipmap/ic_launcher",
     MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation
         | ConfigChanges.ScreenSize
