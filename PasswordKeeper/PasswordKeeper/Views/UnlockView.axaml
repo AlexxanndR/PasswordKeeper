@@ -53,6 +53,7 @@
 
     <StackPanel
       MaxWidth="500"
+      Margin="24 0"
       HorizontalAlignment="Stretch"
       VerticalAlignment="Center"
       Spacing="10"
