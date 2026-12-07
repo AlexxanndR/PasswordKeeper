@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Publish
         run: dotnet publish PasswordKeeper/PasswordKeeper.Desktop/PasswordKeeper.Desktop.csproj -c Release -o publish/desktop
@@ -40,18 +40,18 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Install Android workload
         run: dotnet workload install android
 
       - name: Publish APK
-        run: dotnet publish PasswordKeeper/PasswordKeeper.Android/PasswordKeeper.Android.csproj -c Release -f net9.0-android
+        run: dotnet publish PasswordKeeper/PasswordKeeper.Android/PasswordKeeper.Android.csproj -c Release -f net10.0-android
 
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: PasswordKeeper/PasswordKeeper.Android/bin/Release/net9.0-android/*-Signed.apk
+          path: PasswordKeeper/PasswordKeeper.Android/bin/Release/net10.0-android/*-Signed.apk
 
   browser:
     name: Browser
@@ -61,7 +61,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Install WebAssembly workload
         run: dotnet workload install wasm-tools
