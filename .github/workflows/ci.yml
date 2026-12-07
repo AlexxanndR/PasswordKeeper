@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    name: Desktop (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Publish
+        run: dotnet publish PasswordKeeper/PasswordKeeper.Desktop/PasswordKeeper.Desktop.csproj -c Release -o publish/desktop
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: publish/desktop
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Publish APK
+        run: dotnet publish PasswordKeeper/PasswordKeeper.Android/PasswordKeeper.Android.csproj -c Release -f net9.0-android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: PasswordKeeper/PasswordKeeper.Android/bin/Release/net9.0-android/*-Signed.apk
+
+  browser:
+    name: Browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Install WebAssembly workload
+        run: dotnet workload install wasm-tools
+
+      - name: Build
+        run: dotnet build PasswordKeeper/PasswordKeeper.Browser/PasswordKeeper.Browser.csproj -c Release
