@@ -6,10 +6,14 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="NotificationTextBrush" Color="Black" />
+          <SolidColorBrush x:Key="NotificationTextBrush" Color="#ff17151f" />
+          <SolidColorBrush x:Key="NotificationCardBackgroundBrush" Color="#f7ffffff" />
+          <SolidColorBrush x:Key="NotificationInfoBrush" Color="#ff4f46e5" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="NotificationTextBrush" Color="White" />
+          <SolidColorBrush x:Key="NotificationTextBrush" Color="#fff4f2f9" />
+          <SolidColorBrush x:Key="NotificationCardBackgroundBrush" Color="#f2272235" />
+          <SolidColorBrush x:Key="NotificationInfoBrush" Color="#ff8b5cf6" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
@@ -19,14 +23,14 @@
         <Setter Property="Foreground" Value="{DynamicResource NotificationTextBrush}" />
         <Setter Property="RenderTransformOrigin" Value="50%,75%" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Background" Value="#99616161" />
+        <Setter Property="Background" Value="{DynamicResource NotificationCardBackgroundBrush}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="Template">
           <ControlTemplate>
             <LayoutTransformControl Name="PART_LayoutTransformControl" UseRenderTransform="True">
               <Border
                 CornerRadius="{TemplateBinding CornerRadius}"
-                BoxShadow="0 4 6 0 #33000000"
+                BoxShadow="0 8 20 0 #1f000000"
                 Margin="0 0 0 8"
               >
                 <Border
@@ -104,33 +108,21 @@
           </Style.Animations>
         </Style>
 
-        <!-- Soft 60% opaque card backgrounds; header strips stay solid for type contrast -->
-        <Style Selector="^:information">
-          <Setter Property="Background" Value="#99616161" />
-        </Style>
+        <!-- Neutral card surface for all types; the header strip carries the type color -->
         <Style Selector="^:information /template/ Panel#PART_HeaderBar">
-          <Setter Property="Background" Value="#FF8D5FFF" />
+          <Setter Property="Background" Value="{DynamicResource NotificationInfoBrush}" />
         </Style>
 
-        <Style Selector="^:success">
-          <Setter Property="Background" Value="#9966BB6A" />
-        </Style>
         <Style Selector="^:success /template/ Panel#PART_HeaderBar">
-          <Setter Property="Background" Value="#FFA5D6A7" />
+          <Setter Property="Background" Value="#FF10B981" />
         </Style>
 
-        <Style Selector="^:warning">
-          <Setter Property="Background" Value="#99FFA726" />
-        </Style>
         <Style Selector="^:warning /template/ Panel#PART_HeaderBar">
-          <Setter Property="Background" Value="#FFFFCC80" />
+          <Setter Property="Background" Value="#FFF59E0B" />
         </Style>
 
-        <Style Selector="^:error">
-          <Setter Property="Background" Value="#99EF5350" />
-        </Style>
         <Style Selector="^:error /template/ Panel#PART_HeaderBar">
-          <Setter Property="Background" Value="#FFEF9A9A" />
+          <Setter Property="Background" Value="#FFEF4444" />
         </Style>
       </ControlTheme>
 
