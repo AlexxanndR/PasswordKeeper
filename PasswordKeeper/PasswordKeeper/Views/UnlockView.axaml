@@ -52,30 +52,43 @@
     />
 
     <StackPanel
-      MaxWidth="500"
-      Margin="24 0"
+      MaxWidth="400"
+      Margin="32 0"
       HorizontalAlignment="Stretch"
       VerticalAlignment="Center"
-      Spacing="10"
+      Spacing="14"
       IsVisible="{Binding !IsBusy}"
     >
-      <materialIcons:MaterialIcon
-        Width="48"
-        Height="48"
+      <!-- Lock icon on a soft accent-tinted tile -->
+      <Border
+        Width="88"
+        Height="88"
         HorizontalAlignment="Center"
-        Kind="LockOutline"
-      />
+        CornerRadius="24"
+        Background="{DynamicResource SystemChromeAltLowColor}"
+      >
+        <materialIcons:MaterialIcon
+          Width="40"
+          Height="40"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Foreground="{DynamicResource SystemAccentColor}"
+          Kind="LockOutline"
+        />
+      </Border>
 
       <TextBlock
-        FontSize="20"
-        FontFamily="{StaticResource PlayFont}"
+        FontSize="24"
+        FontWeight="SemiBold"
+        Foreground="{DynamicResource SystemBaseHighColor}"
         HorizontalAlignment="Center"
         IsVisible="{Binding IsFirstRun}"
         Text="Create master password"
       />
       <TextBlock
-        FontSize="20"
-        FontFamily="{StaticResource PlayFont}"
+        FontSize="24"
+        FontWeight="SemiBold"
+        Foreground="{DynamicResource SystemBaseHighColor}"
         HorizontalAlignment="Center"
         IsVisible="{Binding !IsFirstRun}"
         Text="Unlock"
@@ -84,7 +97,6 @@
       <!-- Master password field with reveal toggle -->
       <Grid>
         <TextBox
-          FontFamily="{StaticResource PlayFont}"
           Padding="8 2 40 2"
           UseFloatingWatermark="True"
           assists:TextFieldAssist.Label="Master password"
@@ -111,7 +123,6 @@
 
       <!-- Confirmation field, only when creating the vault -->
       <TextBox
-        FontFamily="{StaticResource PlayFont}"
         Padding="8 2"
         UseFloatingWatermark="True"
         assists:TextFieldAssist.Label="Confirm master password"
@@ -123,7 +134,7 @@
     </StackPanel>
 
     <controls:FloatingButton
-      Margin="15"
+      Margin="24"
       HorizontalAlignment="Right"
       VerticalAlignment="Bottom"
       Classes="Mini"
@@ -131,7 +142,12 @@
       ToolTip.Tip="Unlock"
       Command="{Binding UnlockCommand}"
     >
-      <materialIcons:MaterialIcon Width="25" Height="25" Foreground="Black" Kind="LockOpen" />
+      <materialIcons:MaterialIcon
+        Width="25"
+        Height="25"
+        Foreground="{DynamicResource OnAccentIconBrush}"
+        Kind="LockOpen"
+      />
     </controls:FloatingButton>
   </Grid>
 </UserControl>
