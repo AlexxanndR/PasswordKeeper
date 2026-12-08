@@ -89,7 +89,6 @@
   </Application.Styles>
 
   <Application.Resources>
-    <FontFamily x:Key="PlayFont">avares://PasswordKeeper/Assets/Fonts#Play</FontFamily>
     <!-- Softer, modern rounding for all Fluent controls (buttons, tooltips, toasts) -->
     <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
     <!-- Icon color that stays readable on the mid-tone accent FABs of both themes -->
